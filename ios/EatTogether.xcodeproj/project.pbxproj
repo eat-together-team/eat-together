@@ -8,27 +8,27 @@
 
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		148B62834224EA81AC1EE2B0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 07FCBBD1D45E559370BD94FC /* PrivacyInfo.xcprivacy */; };
-		1DED27F5709809E55CFA4D5D /* libPods-EatTogether.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 463A1E2D1C3D4F07ABCC6E7A /* libPods-EatTogether.a */; };
+		22EBCA050F3E8EBF824BBD01 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BD316091978F963C21253138 /* PrivacyInfo.xcprivacy */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		5F582E1F1B2A5E17F746D7AF /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF41A557644A2BA069D8AE18 /* ExpoModulesProvider.swift */; };
+		675458A58B2C4C8215B0D6A5 /* libPods-EatTogether.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9AEB8A98B143D912223B33E7 /* libPods-EatTogether.a */; };
+		735B7226464CF6F0A1A180DE /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D008D62E1FB39D4A5FC983C5 /* ExpoModulesProvider.swift */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 		F11748442D0307B40044C1D9 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748432D0307B40044C1D9 /* SceneDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		07FCBBD1D45E559370BD94FC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = EatTogether/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* EatTogether.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EatTogether.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = EatTogether/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = EatTogether/Info.plist; sourceTree = "<group>"; };
-		463A1E2D1C3D4F07ABCC6E7A /* libPods-EatTogether.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-EatTogether.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		912E05F844F9F12E6D434493 /* Pods-EatTogether.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EatTogether.debug.xcconfig"; path = "Target Support Files/Pods-EatTogether/Pods-EatTogether.debug.xcconfig"; sourceTree = "<group>"; };
+		58A002B1A224D30999EF8F84 /* Pods-EatTogether.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EatTogether.release.xcconfig"; path = "Target Support Files/Pods-EatTogether/Pods-EatTogether.release.xcconfig"; sourceTree = "<group>"; };
+		9AEB8A98B143D912223B33E7 /* libPods-EatTogether.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-EatTogether.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = EatTogether/SplashScreen.storyboard; sourceTree = "<group>"; };
-		B89E39937A9BB09FB0107A15 /* Pods-EatTogether.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EatTogether.release.xcconfig"; path = "Target Support Files/Pods-EatTogether/Pods-EatTogether.release.xcconfig"; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
+		BD316091978F963C21253138 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = EatTogether/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C386429C88D7917C9EB94300 /* Pods-EatTogether.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EatTogether.debug.xcconfig"; path = "Target Support Files/Pods-EatTogether/Pods-EatTogether.debug.xcconfig"; sourceTree = "<group>"; };
+		D008D62E1FB39D4A5FC983C5 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-EatTogether/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		EF41A557644A2BA069D8AE18 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-EatTogether/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = EatTogether/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748432D0307B40044C1D9 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = EatTogether/SceneDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* EatTogether-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "EatTogether-Bridging-Header.h"; path = "EatTogether/EatTogether-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -39,7 +39,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1DED27F5709809E55CFA4D5D /* libPods-EatTogether.a in Frameworks */,
+				675458A58B2C4C8215B0D6A5 /* libPods-EatTogether.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -56,18 +56,36 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				07FCBBD1D45E559370BD94FC /* PrivacyInfo.xcprivacy */,
+				BD316091978F963C21253138 /* PrivacyInfo.xcprivacy */,
 			);
 			name = EatTogether;
+			sourceTree = "<group>";
+		};
+		223C4A5A9A731B87E2B5CB16 /* ExpoModulesProviders */ = {
+			isa = PBXGroup;
+			children = (
+				9AB18E6841AFC9E41B825BBA /* EatTogether */,
+			);
+			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				463A1E2D1C3D4F07ABCC6E7A /* libPods-EatTogether.a */,
+				9AEB8A98B143D912223B33E7 /* libPods-EatTogether.a */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		3E31114B6D07D015A423E218 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				C386429C88D7917C9EB94300 /* Pods-EatTogether.debug.xcconfig */,
+				58A002B1A224D30999EF8F84 /* Pods-EatTogether.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -84,8 +102,8 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				E46AF6568C334D6DAFEF27ED /* Pods */,
-				86C72830F8BFCB69567C0F94 /* ExpoModulesProviders */,
+				3E31114B6D07D015A423E218 /* Pods */,
+				223C4A5A9A731B87E2B5CB16 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -100,12 +118,12 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		86C72830F8BFCB69567C0F94 /* ExpoModulesProviders */ = {
+		9AB18E6841AFC9E41B825BBA /* EatTogether */ = {
 			isa = PBXGroup;
 			children = (
-				C5136DAB14F1918E2C7A0993 /* EatTogether */,
+				D008D62E1FB39D4A5FC983C5 /* ExpoModulesProvider.swift */,
 			);
-			name = ExpoModulesProviders;
+			name = EatTogether;
 			sourceTree = "<group>";
 		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
@@ -117,24 +135,6 @@
 			path = EatTogether/Supporting;
 			sourceTree = "<group>";
 		};
-		C5136DAB14F1918E2C7A0993 /* EatTogether */ = {
-			isa = PBXGroup;
-			children = (
-				EF41A557644A2BA069D8AE18 /* ExpoModulesProvider.swift */,
-			);
-			name = EatTogether;
-			sourceTree = "<group>";
-		};
-		E46AF6568C334D6DAFEF27ED /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				912E05F844F9F12E6D434493 /* Pods-EatTogether.debug.xcconfig */,
-				B89E39937A9BB09FB0107A15 /* Pods-EatTogether.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -143,14 +143,14 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "EatTogether" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				6C7726644E4A5BE877DD8ABC /* [Expo] Configure project */,
+				FCB390F5E4CB1B90FC5CA0CE /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				35BEA15CABC148809103A22C /* [Expo Dev Launcher] Strip Local Network Keys for Release */,
-				CA7AEFC83BDF37B2AD64AB60 /* [CP] Embed Pods Frameworks */,
+				273A47C76A694D12ADABE18A /* [Expo Dev Launcher] Strip Local Network Keys for Release */,
+				B37A3BF348394278C4447599 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -200,7 +200,7 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				148B62834224EA81AC1EE2B0 /* PrivacyInfo.xcprivacy in Resources */,
+				22EBCA050F3E8EBF824BBD01 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -246,7 +246,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		35BEA15CABC148809103A22C /* [Expo Dev Launcher] Strip Local Network Keys for Release */ = {
+		273A47C76A694D12ADABE18A /* [Expo Dev Launcher] Strip Local Network Keys for Release */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -259,30 +259,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "# Strip dev-launcher-specific local network permission keys from release builds.\n# This only removes _expo._tcp Bonjour services and the dev-launcher usage description.\n# Other Bonjour services and custom descriptions are preserved for production use.\n#\n# Detect debug builds via the DEBUG compile condition rather than the configuration name,\n# so custom debug configurations (e.g. \"Dev\", \"Staging\") that define DEBUG keep the keys.\ncase \" $SWIFT_ACTIVE_COMPILATION_CONDITIONS \" in\n  *\" DEBUG \"*) IS_DEBUG_BUILD=1 ;;\n  *) IS_DEBUG_BUILD=0 ;;\nesac\n\nif [ \"$IS_DEBUG_BUILD\" != \"1\" ]; then\n  PLIST_PATH=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\n  if [ -f \"$PLIST_PATH\" ]; then\n    # Check if NSBonjourServices exists\n    if /usr/libexec/PlistBuddy -c \"Print :NSBonjourServices\" \"$PLIST_PATH\" >/dev/null 2>&1; then\n      # Get the count of services\n      COUNT=$(/usr/libexec/PlistBuddy -c \"Print :NSBonjourServices\" \"$PLIST_PATH\" 2>/dev/null | grep \"^    \" | wc -l | tr -d ' ')\n\n      # Remove _expo._tcp\n      for ((i=COUNT-1; i>=0; i--)); do\n        SERVICE=$(/usr/libexec/PlistBuddy -c \"Print :NSBonjourServices:$i\" \"$PLIST_PATH\" 2>/dev/null || echo \"\")\n        if echo \"$SERVICE\" | grep -q \"_expo._tcp\"; then\n          /usr/libexec/PlistBuddy -c \"Delete :NSBonjourServices:$i\" \"$PLIST_PATH\" 2>/dev/null || true\n        fi\n      done\n\n      # If the array is now empty, remove it entirely\n      REMAINING=$(/usr/libexec/PlistBuddy -c \"Print :NSBonjourServices\" \"$PLIST_PATH\" 2>/dev/null | grep \"^    \" | wc -l | tr -d ' ')\n      if [ \"$REMAINING\" -eq \"0\" ]; then\n        /usr/libexec/PlistBuddy -c \"Delete :NSBonjourServices\" \"$PLIST_PATH\" 2>/dev/null || true\n      fi\n    fi\n\n    # Only delete the description if it matches the dev-launcher default text\n    DESC=$(/usr/libexec/PlistBuddy -c \"Print :NSLocalNetworkUsageDescription\" \"$PLIST_PATH\" 2>/dev/null || echo \"\")\n    if echo \"$DESC\" | grep -q \"Expo Dev Launcher\"; then\n      /usr/libexec/PlistBuddy -c \"Delete :NSLocalNetworkUsageDescription\" \"$PLIST_PATH\" 2>/dev/null || true\n    fi\n  fi\nfi\n";
-		};
-		6C7726644E4A5BE877DD8ABC /* [Expo] Configure project */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/.xcode.env",
-				"$(SRCROOT)/.xcode.env.local",
-				"$(SRCROOT)/EatTogether/EatTogether.entitlements",
-				"$(SRCROOT)/Pods/Target Support Files/Pods-EatTogether/expo-configure-project.sh",
-			);
-			name = "[Expo] Configure project";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(SRCROOT)/Pods/Target Support Files/Pods-EatTogether/ExpoModulesProvider.swift",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-EatTogether/expo-configure-project.sh\"\n";
 		};
 		800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -334,7 +310,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-EatTogether/Pods-EatTogether-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		CA7AEFC83BDF37B2AD64AB60 /* [CP] Embed Pods Frameworks */ = {
+		B37A3BF348394278C4447599 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -380,6 +356,30 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-EatTogether/Pods-EatTogether-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		FCB390F5E4CB1B90FC5CA0CE /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env",
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/EatTogether/EatTogether.entitlements",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-EatTogether/expo-configure-project.sh",
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Pods/Target Support Files/Pods-EatTogether/ExpoModulesProvider.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-EatTogether/expo-configure-project.sh\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -389,7 +389,7 @@
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
 				F11748442D0307B40044C1D9 /* SceneDelegate.swift in Sources */,
-				5F582E1F1B2A5E17F746D7AF /* ExpoModulesProvider.swift in Sources */,
+				735B7226464CF6F0A1A180DE /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -398,7 +398,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 912E05F844F9F12E6D434493 /* Pods-EatTogether.debug.xcconfig */;
+			baseConfigurationReference = C386429C88D7917C9EB94300 /* Pods-EatTogether.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -435,7 +435,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B89E39937A9BB09FB0107A15 /* Pods-EatTogether.release.xcconfig */;
+			baseConfigurationReference = 58A002B1A224D30999EF8F84 /* Pods-EatTogether.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;

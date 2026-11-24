@@ -63,7 +63,6 @@
     "react-native-elements": "^3.4.3",
     "react-native-gesture-handler": "~3.3.0",
     "react-native-gradle-plugin": "^0.71.19",
-    "react-native-image-picker": "^4.10.0",
     "react-native-modal-datetime-picker": "^14.0.0",
     "react-native-open-maps": "^0.4.0",
     "react-native-popup-menu": "^0.18.0",

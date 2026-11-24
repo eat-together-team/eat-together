@@ -26,7 +26,7 @@ module.exports = {
         "backgroundColor": "#73AE7B",
         "monochromeImage": "./assets/icons/icon_monochrome.png"
       },
-      "versionCode": 6,
+      "versionCode": 7,
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.MEDIA_LIBRARY",
@@ -37,7 +37,7 @@ module.exports = {
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.eat.together",
-      "buildNumber": "30",
+      "buildNumber": "32",
       "icon": "./assets/big_logo.png",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -46,7 +46,7 @@ module.exports = {
     "web": {
       "favicon": "./assets/big_logo.png"
     },
-    "runtimeVersion": "1.0.2",
+    "runtimeVersion": "1.0.3",
     "userInterfaceStyle": "automatic",
     "plugins": [
       [
