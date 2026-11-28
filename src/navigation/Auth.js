@@ -134,7 +134,6 @@ const Auth = () => {
       lastName,
       username: derivedUsername,
       email,
-      age: parseInt(age),
       hasImage: image !== "",
       image,
       tags,
