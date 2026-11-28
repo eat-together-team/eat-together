@@ -63,11 +63,12 @@ export default function ({ navigation }) {
         console.log("Error getting join date:", error);
       }
 
-      await db
+      db
         .collection("Users")
         .doc(user.uid)
         .onSnapshot(async (doc) => {
           if (!doc.exists) {
+            console.error("Document does not exist");
             return;
           }
 
@@ -81,7 +82,9 @@ export default function ({ navigation }) {
           // resolves instead of popping in after.
           if (doc.data().hasImage && doc.data().image) {
             Image.prefetch(doc.data().image)
-              .catch(() => {})
+              .catch((error) => {
+                console.error("Cannot fetch image: ", error);
+              })
               .finally(() => setLoading(false));
           } else {
             setLoading(false);
