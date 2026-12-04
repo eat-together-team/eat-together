@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Modal, TouchableOpacity, StyleSheet, Animated } from 'react-native';
+import { Modal, TouchableOpacity, StyleSheet, Animated, useWindowDimensions } from 'react-native';
 import { colorTokens } from '../theme/colorTokens';
 import { radiusTokens } from '../theme/radiusTokens';
 import { useTheme } from '../rapi_ui_components';
@@ -13,6 +13,7 @@ const Menu = ({ visible, onClose, anchor, items = [] }) => {
   const tokens = colorTokens[theme];
   const opacity = useRef(new Animated.Value(0)).current;
   const scale = useRef(new Animated.Value(0.95)).current;
+  const { width, height} = useWindowDimensions();
 
   useEffect(() => {
     if (visible) {
@@ -28,7 +29,7 @@ const Menu = ({ visible, onClose, anchor, items = [] }) => {
 
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={onClose}>
-      <TouchableOpacity style={StyleSheet.absoluteFillObject} activeOpacity={1} onPress={onClose} />
+      <TouchableOpacity style={{ position: 'absolute', top: 0, left: 0, width, height }} activeOpacity={1} onPress={onClose} />
       <Animated.View
         style={[
           styles.menu,

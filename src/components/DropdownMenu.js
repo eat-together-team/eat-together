@@ -6,6 +6,7 @@ import {
   ScrollView,
   StyleSheet,
   Animated,
+  useWindowDimensions,
 } from 'react-native';
 import { colorTokens } from '../theme/colorTokens';
 import { radiusTokens } from '../theme/radiusTokens';
@@ -71,6 +72,7 @@ const DropdownMenu = ({ isOpen, menuLayout, onClose, options = [], onSelect }) =
   const colors = colorTokens[theme];
   const menuOpacity = useRef(new Animated.Value(0)).current;
   const menuScale = useRef(new Animated.Value(0.9)).current;
+  const { width, height } = useWindowDimensions();
 
   useEffect(() => {
     if (isOpen) {
@@ -95,7 +97,7 @@ const DropdownMenu = ({ isOpen, menuLayout, onClose, options = [], onSelect }) =
   return (
     <Modal visible={isOpen} transparent animationType="fade">
       <TouchableOpacity
-        style={StyleSheet.absoluteFillObject}
+        style={{ position: 'absolute', top: 0, left: 0, width, height }}
         onPress={onClose}
         activeOpacity={1}
       />
