@@ -28,13 +28,15 @@ export default function CreateAccountStep1Content({
   setFirstName,
   lastName,
   setLastName,
+  birthYear,
+  setBirthYear,
   pronouns,
   setPronouns,
   image,
   setImage,
   bio,
   setBio,
-  error,
+  errors,
 }) {
   const { theme } = useTheme();
   const colors = colorTokens[theme];
@@ -43,7 +45,7 @@ export default function CreateAccountStep1Content({
   const errorHeight = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    if (error) {
+    if (errors.length > 0) {
       Animated.parallel([
         Animated.timing(errorOpacity, {
           toValue: 1,
@@ -72,7 +74,7 @@ export default function CreateAccountStep1Content({
         }),
       ]).start();
     }
-  }, [error]);
+  }, [errors.length]);
 
   const handleUploadPhoto = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -121,7 +123,7 @@ export default function CreateAccountStep1Content({
           },
         ]}
       >
-        {error && <InformationCard type="Error" text={error} />}
+        {errors.length > 0 && <InformationCard type="Error" text={errors.join("\n")} />}
       </Animated.View>
       {/* Identity section */}
       <View style={[styles.section, styles.identitySection]}>
@@ -139,6 +141,13 @@ export default function CreateAccountStep1Content({
           value={lastName}
           onChangeText={setLastName}
           autoCapitalize="words"
+        />
+        <TextInputField
+          hint="Birth year"
+          value={birthYear}
+          onChangeText={setBirthYear}
+          autoComplete="birthdate-year"
+          keyboardType='number-pad'
         />
         <DropdownField
           placeholder="Pronouns"
