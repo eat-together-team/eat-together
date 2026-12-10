@@ -114,6 +114,7 @@ const Recommendation = ({ route, navigation }) => {
   return (
     <Layout style={styles.screen}>
       <SmallAppBar
+        title=""
         onBack={() => navigation.goBack()}
         actions={[
           {
