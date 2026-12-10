@@ -27,6 +27,8 @@ export default function CreateAccountFlow({
   setFirstName,
   lastName,
   setLastName,
+  birthYear,
+  setBirthYear,
   pronouns,
   setPronouns,
   image,
@@ -52,7 +54,10 @@ export default function CreateAccountFlow({
   usernames,
 }) {
   const [currentStep, setCurrentStep] = useState(1);
-  const [error, setError] = useState('');
+  // errors that can only be validated on submit
+  const [submitError, setSubmitError] = useState([]);
+  // errors that can be revalidated
+  const [unresolvedErrors, setUnresolvedErrors] = useState([]);
   const [confirmPassword, setConfirmPassword] = useState('');
   const [agreedToToS, setAgreedToToS] = useState(false);
   const { theme } = useTheme();
@@ -74,18 +79,22 @@ export default function CreateAccountFlow({
     }).start();
   }, [currentStep]);
 
-  useEffect(() => {
-    if (currentStep === 1 && error && firstName.trim() && lastName.trim() && pronouns) {
-      setError('');
-    }
-  }, [firstName, lastName, pronouns, error, currentStep]);
-
-  const validateStep = () => {
-    setError('');
+  // Find errors that predicted solely by user input
+  const validationErrors = () => {
+    let foundErrors = []
     if (currentStep === 1) {
       if (!firstName.trim() || !lastName.trim()) {
-        setError('You must add your name to continue');
-        return false;
+        foundErrors.push('You must add your name for your profile');
+      }
+      if (!birthYear) {
+        foundErrors.push('You must add your birth year for your profile');
+      } else if (!/^\d{4}$/.test(birthYear)) {
+        foundErrors.push('The given birth year is not four digits.');
+      } else if (birthYear > new Date().getFullYear()) {
+        foundErrors.push('The given birth year is in the future.');
+      }
+      if (!pronouns) {
+        foundErrors.push('You must add your pronouns for your profile');
       }
     }
     if (currentStep === 3) {
@@ -93,73 +102,67 @@ export default function CreateAccountFlow({
       const domain = email.split('@')[1];
       const isValidEmail = emailPattern.test(email) && (domain === 'uw.edu' || domain === 'cs.washington.edu');
       if (!isValidEmail) {
-        setError('Enter a valid UW email address');
-        return false;
+        foundErrors.push('Enter a valid UW email address');
       }
       if (!campus) {
-        setError('Please select your campus');
-        return false;
+        foundErrors.push('Please select your campus');
       }
       if (!username.trim()) {
-        setError('Please choose a username');
-        return false;
+        foundErrors.push('Please choose a username');
       }
       if (usernames.includes(username.trim())) {
-        setError('Username already taken');
-        return false;
+        foundErrors.push('Username already taken');
       }
       if (password.length < 8) {
-        setError('Password must be at least 8 characters long');
-        return false;
+        foundErrors.push('Password must be at least 8 characters long');
       }
       if (password !== confirmPassword) {
-        setError('Passwords do not match');
-        return false;
+        foundErrors.push('Passwords do not match');
       }
       if (!agreedToToS) {
-        setError('You must agree to the Terms of Service to continue');
-        return false;
+        foundErrors.push('You must agree to the Terms of Service to continue');
       }
     }
-    return true;
+    return foundErrors;
   };
 
-  const isNextDisabled = () => {
-    if (currentStep === 1) return !firstName.trim() || !lastName.trim() || !pronouns;
-    if (currentStep === 2) return foodTags.length === 0 || hobbyTags.length === 0 || schoolTags.length === 0;
-    if (currentStep === 3) {
-      const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
-      const domain = email.split('@')[1];
-      const isValidEmail = emailPattern.test(email) && (domain === 'uw.edu' || domain === 'cs.washington.edu');
-      return !isValidEmail || !campus || !username.trim() || usernames.includes(username.trim()) || password.length < 8 || password !== confirmPassword || !agreedToToS;
-    }
-    return false;
-  };
 
   const handleNext = async () => {
-    const isValid = validateStep();
-    if (isNextDisabled() || !isValid) {
+    setSubmitError([]);
+    const errors = validationErrors();
+    setUnresolvedErrors(errors);
+    if (errors.length > 0) {
       return;
     }
+
     if (currentStep < TOTAL_STEPS) {
       setCurrentStep(currentStep + 1);
     } else {
       try {
         await createUser();
       } catch (err) {
-        setError(err.message || 'Something went wrong. Please try again.');
+        setSubmitError([err.message || 'Something went wrong. Please try again.']);
       }
     }
   };
 
   const handleBack = () => {
-    setError('');
+    setSubmitError([]);
+    setUnresolvedErrors([]);
     if (currentStep === 1) {
       navigation.goBack();
     } else {
       setCurrentStep(currentStep - 1);
     }
   };
+
+  // note: if the user creates or resolves new errors, the code will not adjust the new errors. it will however hide old errors
+  const currentErrors = validationErrors();
+  const visibleErrors = unresolvedErrors.filter(e => currentErrors.includes(e)).concat(submitError);
+
+  // we wait for users to fill the tags rather than error it to them
+  const tagsNeedBeFilled = currentStep === 2 && (foodTags.length === 0 || hobbyTags.length === 0 || schoolTags.length === 0);
+  const isNextDisabled = unresolvedErrors.some(e => currentErrors.includes(e)) || tagsNeedBeFilled;
 
   const renderContent = () => {
     switch (currentStep) {
@@ -170,13 +173,15 @@ export default function CreateAccountFlow({
             setFirstName={setFirstName}
             lastName={lastName}
             setLastName={setLastName}
+            birthYear={birthYear}
+            setBirthYear={setBirthYear}
             pronouns={pronouns}
             setPronouns={setPronouns}
             image={image}
             setImage={setImage}
             bio={bio}
             setBio={setBio}
-            error={error}
+            errors={visibleErrors}
           />
         );
       case 2:
@@ -204,7 +209,7 @@ export default function CreateAccountFlow({
             setConfirmPassword={setConfirmPassword}
             agreedToToS={agreedToToS}
             setAgreedToToS={setAgreedToToS}
-            error={error}
+            errors={visibleErrors}
             username={username}
             setUsername={setUsername}
             usernames={usernames}
@@ -247,8 +252,8 @@ export default function CreateAccountFlow({
           <Text style={[styles.stepLabel, { color: colors.onBackground, fontFamily: fontRegular }]}>
             {currentStep} of {TOTAL_STEPS}
           </Text>
-        <View style={[styles.sideButton, { opacity: isNextDisabled() ? 0.4 : 1 }]}>
-            <LargeButton onPress={handleNext} disabled={isNextDisabled() || loading}>
+          <View style={[styles.sideButton, { opacity: isNextDisabled ? 0.4 : 1 }]}>
+            <LargeButton onPress={handleNext} disabled={isNextDisabled || loading}>
               {currentStep === TOTAL_STEPS ? (loading ? 'Loading...' : 'Finish') : 'Next'}
             </LargeButton>
           </View>
