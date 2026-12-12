@@ -56,8 +56,9 @@ export default function CreateAccountFlow({
   const [currentStep, setCurrentStep] = useState(1);
   // errors that can only be validated on submit
   const [submitError, setSubmitError] = useState([]);
-  // errors that can be revalidated
-  const [unresolvedErrors, setUnresolvedErrors] = useState([]);
+  // whether next has been pressed
+  // so the app doesn't distract the user with errors before they even start
+  const [attemptedSubmission, setAttemptedSubmission] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState('');
   const [agreedToToS, setAgreedToToS] = useState(false);
   const { theme } = useTheme();
@@ -129,13 +130,14 @@ export default function CreateAccountFlow({
 
   const handleNext = async () => {
     setSubmitError([]);
-    const errors = validationErrors();
-    setUnresolvedErrors(errors);
-    if (errors.length > 0) {
+    // at this point, we assume the user is done and so we will check for any mistakes
+      setAttemptedSubmission(true);
+    if (validationErrors().length > 0) {
       return;
     }
 
     if (currentStep < TOTAL_STEPS) {
+    setAttemptedSubmission(false);
       setCurrentStep(currentStep + 1);
     } else {
       try {
@@ -148,7 +150,7 @@ export default function CreateAccountFlow({
 
   const handleBack = () => {
     setSubmitError([]);
-    setUnresolvedErrors([]);
+    setAttemptedSubmission(false);
     if (currentStep === 1) {
       navigation.goBack();
     } else {
@@ -156,13 +158,12 @@ export default function CreateAccountFlow({
     }
   };
 
-  // note: if the user creates or resolves new errors, the code will not adjust the new errors. it will however hide old errors
   const currentErrors = validationErrors();
-  const visibleErrors = unresolvedErrors.filter(e => currentErrors.includes(e)).concat(submitError);
+  const visibleErrors = (attemptedSubmission ? currentErrors : []).concat(submitError);
 
   // we wait for users to fill the tags rather than error it to them
   const tagsNeedBeFilled = currentStep === 2 && (foodTags.length === 0 || hobbyTags.length === 0 || schoolTags.length === 0);
-  const isNextDisabled = unresolvedErrors.some(e => currentErrors.includes(e)) || tagsNeedBeFilled;
+  const isNextDisabled = (attemptedSubmission && currentErrors.length > 0) || tagsNeedBeFilled;
 
   const renderContent = () => {
     switch (currentStep) {
