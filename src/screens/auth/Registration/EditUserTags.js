@@ -80,7 +80,11 @@ export default function EditUserTags({ navigation, route }) {
       update: { type: 'spring', springDamping: 0.8 },
       delete: { type: 'spring', property: 'scaleXY', springDamping: 0.7 },
     });
-    setTags([...tags, tag]);
+    const newTags = [...tags, tag];
+    setTags(newTags);
+    if (onSaveTags) {
+      onSaveTags(newTags);
+    }
     setSearchQuery('');
   };
 
@@ -90,7 +94,11 @@ export default function EditUserTags({ navigation, route }) {
       duration: 400,
       update: { type: 'spring', springDamping: 0.65 },
     });
-    setTags(tags.filter((_, i) => i !== index));
+    const newTags = tags.filter((_, i) => i !== index);
+    setTags(newTags);
+    if (onSaveTags) {
+      onSaveTags(newTags);
+    }
   };
 
   const handleDisabledSearchPress = () => {
@@ -98,9 +106,6 @@ export default function EditUserTags({ navigation, route }) {
   };
 
   const handleBack = () => {
-    if (onSaveTags) {
-      onSaveTags(tags);
-    }
     navigation.goBack();
   };
 
@@ -128,7 +133,11 @@ export default function EditUserTags({ navigation, route }) {
           onDisabledPress={handleDisabledSearchPress}
         >
           <Animated.View style={{ opacity: contentOpacity }}>
-            <ScrollView contentContainerStyle={styles.resultsGrid} showsVerticalScrollIndicator={false}>
+            <ScrollView
+              contentContainerStyle={styles.resultsGrid}
+              showsVerticalScrollIndicator={false}
+              keyboardShouldPersistTaps="handled"
+            >
               {filteredTags.map((tag) => (
                 <FilterChip
                   key={tag}
