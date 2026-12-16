@@ -29,7 +29,7 @@ export default function CreateAccountStep3Content({
   setConfirmPassword,
   agreedToToS,
   setAgreedToToS,
-  error,
+  errors,
   username,
   setUsername,
   usernames,
@@ -52,8 +52,8 @@ export default function CreateAccountStep3Content({
       keyboardShouldPersistTaps="handled"
     >
       <InformationCard
-        type={error ? 'Error' : 'Informative'}
-        text={error || 'At this time, Eat Together is only available to the UW community. Enter your school email address to verify'}
+        type={errors.length > 0 ? 'Error' : 'Informative'}
+        text={errors.join("\n") || 'At this time, Eat Together is only available to the UW community. Enter your school email address to verify'}
       />
 
       <View style={styles.group}>

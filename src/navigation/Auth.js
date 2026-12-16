@@ -26,6 +26,7 @@ const Auth = () => {
   // Name.js
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [birthYear, setBirthYear] = useState("");
   const [pronouns, setPronouns] = useState("");
   const [bio, setBio] = useState("");
   const [image, setImage] = useState("");
@@ -134,7 +135,8 @@ const Auth = () => {
       lastName,
       username: derivedUsername,
       email,
-      age: parseInt(age),
+      // we call this age here over birthyear for legacy reasons. But in other words, age is same as birthyear
+      age: parseInt(birthYear),
       hasImage: image !== "",
       image,
       tags,
@@ -203,6 +205,8 @@ const Auth = () => {
             setLastName={setLastName}
             pronouns={pronouns}
             setPronouns={setPronouns}
+            birthYear={birthYear}
+            setBirthYear={setBirthYear}
             image={image}
             setImage={setImage}
             bio={bio}
