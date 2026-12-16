@@ -64,9 +64,8 @@ const Auth = () => {
 
   const createUser = async () => {
     setLoading(true);
-    const derivedUsername = email.split('@')[0];
 
-    if (usernames.includes(derivedUsername)) {
+    if (usernames.includes(username.trim())) {
       setLoading(false);
       alert("Your username has already been picked, choose another one :(");
     } else {
@@ -128,12 +127,11 @@ const Auth = () => {
     });
 
     // Initialize user data
-    const derivedUsername = email.split('@')[0];
     const userData = {
       id: uid,
       firstName,
       lastName,
-      username: derivedUsername,
+      username: username.trim(),
       email,
       // we call this age here over birthyear for legacy reasons. But in other words, age is same as birthyear
       age: parseInt(birthYear),
