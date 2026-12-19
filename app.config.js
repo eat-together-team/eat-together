@@ -26,7 +26,7 @@ module.exports = {
         "backgroundColor": "#73AE7B",
         "monochromeImage": "./assets/icons/icon_monochrome.png"
       },
-      "versionCode": 9,
+      "versionCode": 10,
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.MEDIA_LIBRARY",
@@ -37,7 +37,7 @@ module.exports = {
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.eat.together",
-      "buildNumber": "34",
+      "buildNumber": "35",
       "icon": "./assets/big_logo.png",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
