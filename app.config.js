@@ -4,7 +4,7 @@ module.exports = {
     "owner": "eat-together-team",
     "slug": "eat-together",
     "description": "Connecting students through shared meals.",
-    "version": "2.0.0",
+    "version": "2.0.2",
     "orientation": "portrait",
     "icon": "./assets/big_logo.png",
     "scheme": "com.eat.together",
@@ -26,7 +26,7 @@ module.exports = {
         "backgroundColor": "#73AE7B",
         "monochromeImage": "./assets/icons/icon_monochrome.png"
       },
-      "versionCode": 7,
+      "versionCode": 10,
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.MEDIA_LIBRARY",
@@ -37,7 +37,7 @@ module.exports = {
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.eat.together",
-      "buildNumber": "32",
+      "buildNumber": "35",
       "icon": "./assets/big_logo.png",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -46,7 +46,7 @@ module.exports = {
     "web": {
       "favicon": "./assets/big_logo.png"
     },
-    "runtimeVersion": "1.0.3",
+    "runtimeVersion": "1.0.5",
     "userInterfaceStyle": "automatic",
     "plugins": [
       [
